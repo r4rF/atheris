@@ -1,7 +1,5 @@
 <template>
   <div class="bg-grey-lighten-4 min-h-screen">
-    <MainNavbar />
-
     <v-main>
       <v-container class="py-8">
 
@@ -37,19 +35,20 @@
 </template>
 
 <script>
-import MainNavbar from '@/components/MainNavbar.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { useProductStore } from '@/stores/productStore'
 import { useRoute } from 'vue-router'
 
 export default {
-  components: { MainNavbar, ProductCard },
+  name: 'CategoryView',
+  components: { ProductCard },
 
   setup() {
     const store = useProductStore()
     const route = useRoute()
 
     const categoryName = route.params.name
+
     const filtered = store.getAllProducts.filter(
       (p) => p.category === categoryName
     )
@@ -58,3 +57,9 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.min-h-screen{
+  min-height:100vh;
+}
+</style>

@@ -1,22 +1,21 @@
 <template>
   <div class="bg-grey-lighten-4 min-h-screen">
-    <MainNavbar />
-
     <v-main>
       <v-container class="py-8 d-flex justify-center">
+
         <v-row
           class="bg-white rounded-xl elevation-3 pa-6"
           style="max-width: 420px;"
         >
-          <!-- Título dinámico -->
+          <!-- Título -->
           <div class="text-h5 font-weight-bold mb-6 text-center w-100">
             {{ isLogin ? 'Iniciar sesión' : 'Crear cuenta' }}
           </div>
 
-          <!-- Formulario -->
+          <!-- FORM -->
           <v-form class="w-100">
-            
-            <!-- Nombre (solo registro) -->
+
+            <!-- Nombre -->
             <v-text-field
               v-if="!isLogin"
               v-model="form.name"
@@ -36,7 +35,7 @@
               class="mb-3"
             />
 
-            <!-- Contraseña -->
+            <!-- Password -->
             <v-text-field
               v-model="form.password"
               label="Contraseña"
@@ -46,7 +45,7 @@
               class="mb-3"
             />
 
-            <!-- Confirmación (solo registro) -->
+            <!-- Confirmación -->
             <v-text-field
               v-if="!isLogin"
               v-model="form.confirmPassword"
@@ -67,7 +66,7 @@
               {{ isLogin ? 'Entrar' : 'Registrarme' }}
             </v-btn>
 
-            <!-- Cambiar entre login y registro -->
+            <!-- Cambio login / registro -->
             <div class="text-center mt-4">
               <span class="text-body-2">
                 {{ isLogin ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?' }}
@@ -86,24 +85,22 @@
           </v-form>
         </v-row>
       </v-container>
-
-      <MainFooter />
     </v-main>
   </div>
 </template>
 
+
 <script>
-import MainNavbar from '@/components/MainNavbar.vue'
-import MainFooter from '@/components/MainFooter.vue'
+import { supabase } from '@/supabase'
+import router from '@/router'
 
 export default {
   name: 'AuthView',
-  components: { MainNavbar, MainFooter },
 
   data() {
     return {
       isLogin: true,
-      
+
       form: {
         name: '',
         email: '',
@@ -118,13 +115,39 @@ export default {
       this.isLogin = !this.isLogin
     },
 
-    submit() {
+    async submit() {
+      const { email, password } = this.form
+
       if (this.isLogin) {
-        console.log('Iniciando sesión con:', this.form.email, this.form.password)
-      } else {
-        console.log('Registrando usuario:', this.form)
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        })
+
+        if (error) return alert('Login inválido')
+        router.push('/')
+      }
+
+      else {
+        if (this.form.password !== this.form.confirmPassword)
+          return alert('Las contraseñas no coinciden')
+
+        const { error } = await supabase.auth.signUp({
+          email,
+          password
+        })
+
+        if (error) return alert(error.message)
+
+        alert('Cuenta creada 💙')
+        this.isLogin = true
       }
     }
   }
 }
 </script>
+<style scoped>
+.min-h-screen{
+  min-height:100vh;
+}
+</style>

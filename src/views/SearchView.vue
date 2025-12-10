@@ -1,16 +1,13 @@
 <template>
   <div class="bg-grey-lighten-4 min-h-screen">
 
-    <!-- NAVBAR -->
-    <MainNavbar />
-
     <v-main>
       <v-container class="py-10">
 
         <!-- TÍTULO -->
         <div class="mb-6">
           <h2 class="text-h5 font-weight-bold">
-            Resultados para: 
+            Resultados para:
             <span class="text-primary">"{{ query }}"</span>
           </h2>
 
@@ -28,13 +25,7 @@
             sm="6"
             md="3"
           >
-            <ProductCard
-              :id="p.id"
-              :title="p.title"
-              :price="p.price"
-              :category="p.category"
-              :image="p.image"
-            />
+            <ProductCard v-bind="p" />
           </v-col>
         </v-row>
 
@@ -52,9 +43,6 @@
 
       </v-container>
     </v-main>
-
-    <!-- FOOTER -->
-    <MainFooter />
   </div>
 </template>
 
@@ -62,13 +50,10 @@
 import { useRoute } from "vue-router";
 import { computed } from "vue";
 import { useProductStore } from "@/stores/productStore";
-
-import MainNavbar from "@/components/MainNavbar.vue";
-import MainFooter from "@/components/MainFooter.vue";
 import ProductCard from "@/components/ProductCard.vue";
 
 export default {
-  components: { MainNavbar, MainFooter, ProductCard },
+  components: { ProductCard },
 
   setup() {
     const route = useRoute();
@@ -86,3 +71,9 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+.min-h-screen {
+  min-height: 100vh;
+}
+</style>

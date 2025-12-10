@@ -10,6 +10,7 @@ import * as directives from 'vuetify/directives'
 
 import '@mdi/font/css/materialdesignicons.css'
 
+// 👇 tu configuración personalizada de Vuetify
 const vuetify = createVuetify({
   components,
   directives,
@@ -36,9 +37,10 @@ const vuetify = createVuetify({
   }
 })
 
+// 👇 app normal
 const app = createApp(App)
 
-app.use(router)
+app.use(router)      // <--------- ESTO ES LO IMPORTANTE
 app.use(vuetify)
 app.use(createPinia())
 

@@ -1,6 +1,5 @@
 <template>
   <div class="bg-grey-lighten-4 min-h-screen">
-    <MainNavbar />
 
     <v-main>
       <v-container class="py-8">
@@ -63,7 +62,7 @@
           Cargando productos...
         </div>
 
-        <!-- Lista de productos -->
+        <!-- Lista -->
         <div v-else>
           <v-row dense>
             <v-col
@@ -85,40 +84,32 @@
         </div>
 
       </v-container>
-
-      <MainFooter />
     </v-main>
   </div>
 </template>
 
+
 <script>
-import MainNavbar from '@/components/MainNavbar.vue'
-import MainFooter from '@/components/MainFooter.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import { useProductStore } from '@/stores/productStore'
-import { onMounted, ref } from "vue"
+import { onMounted, ref, computed } from "vue"
 
 export default {
   name: 'HomeView',
-  components: {
-    MainNavbar,
-    MainFooter,
-    ProductCard
-  },
+  components: { ProductCard },
 
   setup() {
 
     const store = useProductStore()
     const loading = ref(true)
 
-    // ⬇️ Punto 3 BIEN hecho: esperar el fetch (async + await)
     onMounted(async () => {
-      await store.fetchProducts()   // Espera productos reales
+      await store.fetchProducts()
       loading.value = false
     })
 
     return {
-      products: store.products,
+      products: computed(() => store.products),
       loading
     }
   },
@@ -137,3 +128,10 @@ export default {
   }
 }
 </script>
+
+
+<style scoped>
+.min-h-screen{
+  min-height:100vh;
+}
+</style>

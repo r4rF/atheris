@@ -1,6 +1,25 @@
 <template>
   <v-card class="rounded-lg" elevation="2" max-width="250">
-    <v-img :src="image" height="180" class="rounded-lg" cover></v-img>
+
+    <!-- Imagen -->
+    <v-img
+      :src="image"
+      height="180"
+      class="rounded-lg"
+      cover
+    ></v-img>
+
+    <!-- ❤️ WISHLIST -->
+    <v-btn
+      icon
+      class="position-absolute mt-2 mr-2"
+      style="right: 0; top: 0"
+      @click.stop="toggleFav"
+    >
+      <v-icon :color="isFav ? 'red' : ''">
+        {{ isFav ? 'mdi-heart' : 'mdi-heart-outline' }}
+      </v-icon>
+    </v-btn>
 
     <v-card-text>
       <div class="text-body-1 font-weight-medium mb-1">
@@ -12,7 +31,7 @@
       </div>
 
       <div class="text-subtitle-1 font-weight-bold mb-3">
-        {{ price }}
+        $ {{ price }}
       </div>
 
       <v-btn
@@ -27,26 +46,47 @@
   </v-card>
 </template>
 
+
 <script>
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { useWishlistStore } from '@/stores/wishlistStore'
+
 export default {
   name: 'ProductCard',
+
   props: {
     id: {
       type: [String, Number],
       required: true
     },
     title: String,
-    price: String,
+    price: [String, Number],
     category: String,
     image: String
   },
-  methods: {
-    goToProduct () {
-      this.$router.push({
-        name: 'product',
-        params: { id: this.id }
-      })
+
+  setup(props) {
+    const router = useRouter()
+    const wishlist = useWishlistStore()
+
+    // si está en wishlist = true
+    const isFav = computed(() => wishlist.isFav(props.id))
+
+    // toggle real ❤️
+    function toggleFav(){
+      wishlist.toggle(props.id)  // 👈 tu toggle SOLO recibe id
     }
-  }
+
+    function goToProduct(){
+      router.push(`/product/${props.id}`)
+    }
+
+    return {
+      isFav,
+      toggleFav,
+      goToProduct
+    }
+  }
 }
 </script>

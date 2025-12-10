@@ -1,6 +1,5 @@
 <template>
   <div class="bg-grey-lighten-4 min-h-screen">
-    <MainNavbar />
 
     <v-main>
       <v-container class="py-6">
@@ -36,7 +35,6 @@
               <td>${{ p.price }}</td>
               <td>{{ p.category }}</td>
 
-              <!-- Estado con chip -->
               <td>
                 <v-chip
                   class="ma-1"
@@ -48,20 +46,17 @@
                 </v-chip>
               </td>
 
-              <!-- Acciones: SWITCH + BORRAR -->
               <td class="text-center">
                 <div class="d-flex justify-center align-center ga-4">
-
-                  <!-- 🔵 Switch bonito -->
+                  
                   <v-switch
                     inset
                     color="primary"
                     hide-details
                     v-model="p.active"
                     @change="toggle(p.id)"
-                  ></v-switch>
+                  />
 
-                  <!-- 🗑 Botón de borrar bonito -->
                   <v-btn
                     icon
                     size="small"
@@ -83,11 +78,9 @@
         </div>
 
       </v-container>
-
-      <MainFooter />
     </v-main>
 
-    <!-- 🗑 Diálogo de confirmación -->
+    <!-- Diálogo borrar -->
     <v-dialog v-model="deleteDialog" max-width="400">
       <v-card>
         <v-card-title class="text-h6">
@@ -101,7 +94,9 @@
         <v-card-actions>
           <v-spacer></v-spacer>
 
-          <v-btn variant="text" @click="deleteDialog = false">Cancelar</v-btn>
+          <v-btn variant="text" @click="deleteDialog = false">
+            Cancelar
+          </v-btn>
 
           <v-btn
             color="red"
@@ -110,26 +105,20 @@
           >
             Borrar
           </v-btn>
-
         </v-card-actions>
       </v-card>
     </v-dialog>
+
   </div>
 </template>
 
+
 <script>
-import MainNavbar from '@/components/MainNavbar.vue'
-import MainFooter from '@/components/MainFooter.vue'
-import { useProductStore } from '@/stores/productStore'
 import { ref } from 'vue'
+import { useProductStore } from '@/stores/productStore'
 
 export default {
   name: 'SellerProductsView',
-
-  components: {
-    MainNavbar,
-    MainFooter
-  },
 
   setup() {
     const store = useProductStore()
@@ -147,8 +136,11 @@ export default {
     }
 
     const removeConfirmed = () => {
-      store.deleteProduct(toDelete.value.id)
+      if (toDelete.value) {
+        store.deleteProduct(toDelete.value.id)
+      }
       deleteDialog.value = false
+      toDelete.value = null
     }
 
     return {
@@ -162,3 +154,9 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.min-h-screen{
+  min-height:100vh;
+}
+</style>

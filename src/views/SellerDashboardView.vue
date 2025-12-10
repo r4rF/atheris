@@ -1,11 +1,12 @@
 <template>
   <div class="bg-grey-lighten-4 min-h-screen">
-    <MainNavbar />
 
     <v-main>
       <v-container class="py-8">
 
-        <div class="text-h5 font-weight-bold mb-6">Panel de vendedor</div>
+        <div class="text-h5 font-weight-bold mb-6">
+          Panel de vendedor
+        </div>
 
         <v-row>
           <!-- Card: Mis productos -->
@@ -46,18 +47,19 @@
         </v-row>
 
       </v-container>
-
-      <MainFooter />
     </v-main>
+
   </div>
 </template>
 
 <script>
-import MainNavbar from '@/components/MainNavbar.vue'
-import MainFooter from '@/components/MainFooter.vue'
-
 export default {
-  name: 'SellerDashboardView',
-  components: { MainNavbar, MainFooter }
+  name: 'SellerDashboardView'
 }
 </script>
+
+<style scoped>
+.min-h-screen{
+  min-height:100vh;
+}
+</style>
